@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Shared Session Dashboard</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <h1>Shared Session</h1>
+        <p id="handoff-root">读取共享联调任务中...</p>
+      </div>
+      <div class="toolbar">
+        <label for="task-select">联调任务</label>
+        <select id="task-select"></select>
+        <button id="refresh-button" type="button">刷新</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="task-strip">
+        <div>
+          <span class="label">当前任务</span>
+          <strong id="task-name">-</strong>
+        </div>
+        <div>
+          <span class="label">状态</span>
+          <strong id="task-status">-</strong>
+        </div>
+        <div>
+          <span class="label">更新时间</span>
+          <strong id="task-updated">-</strong>
+        </div>
+        <div>
+          <span class="label">问题统计</span>
+          <strong id="task-counts">-</strong>
+        </div>
+      </section>
+
+      <section class="thread-band">
+        <div>
+          <span class="label">前端会话</span>
+          <a id="frontend-thread" href="#" rel="noreferrer">待绑定</a>
+        </div>
+        <div>
+          <span class="label">后端会话</span>
+          <a id="backend-thread" href="#" rel="noreferrer">待绑定</a>
+        </div>
+      </section>
+
+      <section class="goal-band">
+        <div>
+          <span class="label">目标</span>
+          <p id="task-goal">-</p>
+        </div>
+        <div>
+          <span class="label">阻塞</span>
+          <p id="task-blocked">-</p>
+        </div>
+      </section>
+
+      <section class="ops-band">
+        <section class="panel">
+          <div class="panel-header">
+            <h2>人工决策</h2>
+            <span id="decision-count" class="count">0</span>
+          </div>
+          <div id="decision-list" class="item-list"></div>
+        </section>
+        <section class="panel">
+          <div class="panel-header">
+            <h2>自动推进</h2>
+            <span id="relay-count" class="count">0</span>
+          </div>
+          <div id="relay-list" class="item-list"></div>
+        </section>
+      </section>
+
+      <section class="columns">
+        <section class="panel">
+          <div class="panel-header">
+            <h2>前端</h2>
+            <span id="frontend-count" class="count">0</span>
+          </div>
+          <div id="frontend-list" class="item-list"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <h2>后端</h2>
+            <span id="backend-count" class="count">0</span>
+          </div>
+          <div id="backend-list" class="item-list"></div>
+        </section>
+      </section>
+
+      <section class="resolved-panel">
+        <div class="panel-header">
+          <h2>已解决</h2>
+          <span id="resolved-count" class="count">0</span>
+        </div>
+        <div id="resolved-list" class="resolved-list"></div>
+      </section>
+    </main>
+
+    <template id="item-template">
+      <article class="item">
+        <div class="item-topline">
+          <span class="badge status"></span>
+          <span class="priority"></span>
+        </div>
+        <h3></h3>
+        <p class="body"></p>
+        <p class="evidence"></p>
+      </article>
+    </template>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>

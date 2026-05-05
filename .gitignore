@@ -1,0 +1,13 @@
+.DS_Store
+node_modules/
+.env
+.env.*
+*.log
+*.tmp
+
+# Runtime handoff data, in case HANDOFF_ROOT is pointed at the repo.
+CURRENT.md
+active/
+archive/
+logs/
+.shared-session/

@@ -1,0 +1,280 @@
+:root {
+  color-scheme: light;
+  --bg: #f7f8fa;
+  --panel: #ffffff;
+  --ink: #17202a;
+  --muted: #697386;
+  --line: #d9dee8;
+  --blue: #2563eb;
+  --green: #16803c;
+  --orange: #b45309;
+  --red: #b42318;
+  --gray: #667085;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 980px;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 20px 28px 16px;
+  border-bottom: 1px solid var(--line);
+  background: var(--panel);
+}
+
+h1 {
+  margin: 0 0 6px;
+  font-size: 22px;
+  line-height: 1.2;
+}
+
+.topbar p,
+.goal-band p,
+.empty {
+  margin: 0;
+  color: var(--muted);
+}
+
+.toolbar {
+  display: flex;
+  align-items: end;
+  gap: 10px;
+}
+
+label,
+.label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+select,
+button {
+  height: 36px;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+}
+
+select {
+  width: 360px;
+  padding: 0 10px;
+}
+
+button {
+  padding: 0 14px;
+  cursor: pointer;
+}
+
+main {
+  padding: 22px 28px 32px;
+}
+
+.task-strip,
+.thread-band,
+.goal-band {
+  display: grid;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.task-strip {
+  grid-template-columns: minmax(280px, 2fr) repeat(3, minmax(140px, 1fr));
+}
+
+.goal-band,
+.thread-band,
+.ops-band {
+  grid-template-columns: 1fr 1fr;
+}
+
+.task-strip > div,
+.thread-band > div,
+.goal-band > div,
+.panel,
+.resolved-panel {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+}
+
+.task-strip > div,
+.thread-band > div,
+.goal-band > div {
+  min-height: 74px;
+  padding: 14px 16px;
+}
+
+.task-strip strong {
+  display: block;
+  overflow-wrap: anywhere;
+  font-size: 15px;
+}
+
+.thread-band a {
+  display: block;
+  color: var(--blue);
+  font-weight: 800;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}
+
+.thread-band a[aria-disabled="true"] {
+  color: var(--muted);
+  cursor: default;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.ops-band {
+  display: grid;
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+.panel,
+.resolved-panel {
+  min-height: 360px;
+  overflow: hidden;
+}
+
+.resolved-panel {
+  margin-top: 18px;
+  min-height: 180px;
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+h2 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.count {
+  min-width: 28px;
+  height: 24px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #eef2ff;
+  color: var(--blue);
+  font-weight: 800;
+  text-align: center;
+}
+
+.item-list,
+.resolved-list {
+  display: grid;
+  gap: 10px;
+  padding: 12px;
+}
+
+.resolved-list {
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.item {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px;
+  background: #fff;
+}
+
+.item-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.badge,
+.priority {
+  display: inline-flex;
+  align-items: center;
+  min-height: 22px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.priority {
+  background: #f2f4f7;
+  color: var(--gray);
+}
+
+.todo {
+  background: #fff1f0;
+  color: var(--red);
+}
+
+.doing {
+  background: #eff6ff;
+  color: var(--blue);
+}
+
+.verify {
+  background: #fff7ed;
+  color: var(--orange);
+}
+
+.done {
+  background: #ecfdf3;
+  color: var(--green);
+}
+
+.decision {
+  background: #fff1f0;
+  color: var(--red);
+}
+
+.paused,
+.neutral {
+  background: #f2f4f7;
+  color: var(--gray);
+}
+
+h3 {
+  margin: 0 0 8px;
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+.body,
+.evidence {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.evidence {
+  margin-top: 8px;
+  color: #475467;
+}
